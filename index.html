@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <title>Darčeky a bonusy</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background: linear-gradient(135deg, #ffe6f0, #fff);
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 600px;
+      margin: 40px auto;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      text-align: center;
+    }
+    h1 { color: #d63384; }
+    .buttons { display: flex; flex-direction: column; gap: 8px; }
+    .gift-button {
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      background: #ff69b4;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .gift-button:hover { background: #e055a1; }
+    .gift-text {
+      font-size: 15px;
+      line-height: 1.6;
+      background: #fff0f6;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 20px;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>✨ Vitajte! Pripravila som pre vás špeciálne darčeky a bonusy! 🎁  
+  Kliknite na tlačidlo, otvorte si svoj darček a urobte si screenshot. Nech je šťastie na vašej strane! 🎉✨</h1>
+
+  <div class="buttons">
+    <button class="gift-button" onclick="openGift(1)">Darček 1</button>
+    <button class="gift-button" onclick="openGift(2)">Darček 2</button>
+    <button class="gift-button" onclick="openGift(3)">Darček 3</button>
+    <button class="gift-button" onclick="openGift(4)">Darček 4</button>
+    <button class="gift-button" onclick="openGift(5)">Darček 5</button>
+  </div>
+
+  <div id="gift-text" class="gift-text"></div>
+</div>
+
+<script>
+const gifts = {
+  1: `⏳ Ak so mnou investujete v priebehu nasledujúcich dvoch hodín, k vášmu konečnému zisku bude pridaných +300$.  
+Je to okamžitý nárast, ktorý posilní váš výsledok bez akýchkoľvek ďalších krokov.`,
+
+  2: `📈 Ak budete investovať aspoň trikrát týždenne, každé ďalšie tri týždne vám pripočítam +60% ku konečnému zisku po každej investícii.`,
+
+  3: `🌟 Ak ste so mnou ešte nikdy neinvestovali, dnes platí maximálny bonus pre nováčikov.  
+Po prvej investícii získate dvojnásobný zisk: váš výnos + môj darček v rovnakej výške.  
+Výsledok — zisk ×2.`,
+
+  4: `🎁 Vložíte svoj vklad — a systém ho automaticky navýši o 50%.  
+Jediné pravidlo: vklad nesmie byť nižší ako minimálny vstup.`,
+
+  5: `⚡️ Systém aktivuje režim zrýchleného štartu — váš prvý zisk príde rýchlejšie než obvykle.  
+Čas čakania sa skracuje a výsledky vidíte oveľa skôr.`
+};
+
+function openGift(num) {
+  document.getElementById("gift-text").innerText = gifts[num];
+}
+</script>
+
+</body>
+</html>
